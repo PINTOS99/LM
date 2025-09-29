@@ -1,0 +1,83 @@
+/* General */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #007bff;
+  color: white;
+  padding: 15px 30px;
+}
+
+/* Logo */
+.logo img {
+  height: 50px;
+}
+
+/* Navegación */
+.nav-bar {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-bar a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 12px;
+}
+
+/* Ícono de usuario */
+.user-icon img {
+  height: 60px;   /* más grande */
+  width: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer; /* clickeable */
+}
+
+/* Contenedor principal */
+.horario-container {
+  padding: 30px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* Tabla general */
+.tabla-horarios {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.tabla-horarios th,
+.tabla-horarios td {
+  border: 1px solid #ccc;
+  padding: 12px;
+  text-align: center;
+  min-width: 100px;
+}
+
+.tabla-horarios th {
+  background-color: #007bff;
+  color: white;
+}
+
+/* Estilo para inputs y textareas dentro de la tabla */
+.tabla-horarios input,
+.tabla-horarios textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  text-align: center;
+  font: inherit;
+  background: #fff;
+  resize: none;
+}
+

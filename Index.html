@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lista de Tareas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="login-container" class="login-container" aria-live="polite">
+    <!-- Capa con logo difuminado -->
+    <div class="background-logo" aria-hidden="true"></div>
+
+    <div class="login-box" role="form" aria-label="Formulario de inicio de sesión">
+      <h2>Iniciar Sesión</h2>
+      <input type="text" id="username" placeholder="Usuario" autocomplete="username" />
+      <div class="password-row">
+        <input type="password" id="password" placeholder="Contraseña" autocomplete="current-password" />
+        <button class="toggle-pass" type="button" aria-label="Mostrar u ocultar contraseña" onclick="togglePassword()">👁️</button>
+      </div>
+      <button type="button" onclick="login()">Ingresar</button>
+      <p id="error-message" role="alert"></p>
+    </div>
+  </div>
+
+  <!-- TAREAS -->
+  <div id="tareas-container" style="display:none;">
+    <main class="main-content">
+      <div class="container">
+        <div class="header">
+          <img src="LogoLM.png" alt="Logo" />
+          <h1>Lista de Tareas</h1>
+          <button id="logout-btn" type="button" onclick="logout()">Cerrar sesión</button>
+        </div>
+
+        <form id="formulario-tarea" novalidate>
+          <input type="text" id="tarea" placeholder="Nueva tarea..." required />
+          <input type="date" id="fecha" required />
+          <button type="submit">Agregar</button>
+        </form>
+
+        <ul id="lista-tareas" aria-live="polite"></ul>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Hecho por Matías Faust y Lautaro Pintos</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

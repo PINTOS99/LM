@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calendario</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <a href="Principal.html" title="Ir a inicio">
+        <img src="LogoLM (2).png" alt="Logo" />
+      </a>
+    </div>
+
+    <nav class="nav-bar" aria-label="Navegación principal" role="navigation">
+      <a href="Horarios.html">Horarios</a>
+      <a href="Calendario.html" aria-current="page">Calendario</a>
+      <a href="traductor.html">Traductor</a>
+    </nav>
+
+    <div class="user-icon">
+      <a href="registro.html" title="Ir a Registro">
+        <img src="Usuariologo.webp" alt="Usuario" />
+      </a>
+    </div>
+  </header>
+
+  <main class="horario-container">
+    <h1>Calendario</h1>
+    <p>Completá la fecha, la materia y las notas de lo que tenés escrito.</p>
+
+    <div style="margin: 12px 0;">
+      <button id="agregar-fila">Agregar fila</button>
+      <button id="imprimir">Imprimir</button>
+    </div>
+
+    <table class="tabla-horarios" aria-label="Calendario básico">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Materia</th>
+          <th>Notas / Qué tengo escrito</th>
+        </tr>
+      </thead>
+      <tbody id="cuerpo-tabla">
+        <tr>
+          <td><input type="date" /></td>
+          <td><input type="text" placeholder="Materia" /></td>
+          <td><textarea rows="2" placeholder="Ej: Trabajo, examen, tarea..."></textarea></td>
+        </tr>
+        <tr>
+          <td><input type="date" /></td>
+          <td><input type="text" placeholder="Materia" /></td>
+          <td><textarea rows="2" placeholder="Notas..."></textarea></td>
+        </tr>
+        <tr>
+          <td><input type="date" /></td>
+          <td><input type="text" placeholder="Materia" /></td>
+          <td><textarea rows="2" placeholder="Notas..."></textarea></td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+
+  <script>
+    const cuerpo = document.getElementById('cuerpo-tabla');
+
+    document.getElementById('agregar-fila').addEventListener('click', () => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><input type="date" /></td>
+        <td><input type="text" placeholder="Materia" /></td>
+        <td><textarea rows="2" placeholder="Notas..."></textarea></td>
+      `;
+      cuerpo.appendChild(tr);
+      tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    document.getElementById('imprimir').addEventListener('click', () => {
+      window.print();
+    });
+  </script>
+</body>
+</html>
